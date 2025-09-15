@@ -1,6 +1,9 @@
+// Variables globales
 let arrayAmigos = [];
 let numeroAmigos = 0;
 const regexNombreUsuario = /^[a-zA-Z\s]+$/;
+
+// Función para agregar amigo
 
 function agregarAmigo() {
   let nombreAmigo = obtenerElementoHTMLPorId("amigo").value.trim();
@@ -14,9 +17,13 @@ function agregarAmigo() {
   limpiarCampoInput();
 }
 
+// Función para obtener elemento HTML por ID
+
 function obtenerElementoHTMLPorId(id) {
   return document.getElementById(id);
 }
+
+// Función para validar el nombre del amigo
 
 function validarNombre(nombreAmigo) {
   if (
@@ -41,16 +48,22 @@ function validarNombre(nombreAmigo) {
   return true;
 }
 
+// Función para capitalizar la primera letra del nombre
+
 function capitalizarPrimeraLetra(cadena) {
   if (!cadena) return "";
   return cadena.charAt(0).toUpperCase() + cadena.slice(1);
 }
+
+// Función para limpiar el campo de input
 
 function limpiarCampoInput() {
   obtenerElementoHTMLPorId("amigo").value = "";
   obtenerElementoHTMLPorId("amigo").focus();
   console.log("Campo de nombre de amigo limpiado y enfocado en el input.");
 }
+
+// Función para agregar amigo a la lista
 
 function agregarListaAmigos(nombreAmigo) {
   if (validaAmigosRepetidos(nombreAmigo)) {
@@ -60,6 +73,8 @@ function agregarListaAmigos(nombreAmigo) {
     actualizarListaAmigos();
   }
 }
+
+// Función para validar amigos repetidos
 
 function validaAmigosRepetidos(nombreAmigo) {
   if (arrayAmigos.includes(nombreAmigo)) {
@@ -71,6 +86,8 @@ function validaAmigosRepetidos(nombreAmigo) {
     return false;
   }
 }
+
+// Función para actualizar la lista de amigos en el HTML
 
 function actualizarListaAmigos() {
   const listaAmigos = obtenerElementoHTMLPorId("listaAmigos");
@@ -86,8 +103,10 @@ function actualizarListaAmigos() {
   }
 }
 
+// Función para sortear un amigo secreto
+
 function sortearAmigo() {
-  if (arrayAmigos.length < 2) {
+  if (numeroAmigos < 2) {
     alert(
       "Debe haber al menos dos amigos en la lista para realizar el sorteo."
     );
@@ -102,6 +121,8 @@ function sortearAmigo() {
     return;
   }
 }
+
+// Función para reiniciar la lista de amigos
 
 function reiniciarLista() {
   arrayAmigos = [];
