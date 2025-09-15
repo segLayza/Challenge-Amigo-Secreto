@@ -7,9 +7,7 @@ const regexNombreUsuario = /^[a-zA-Z\s]+$/;
 
 function agregarAmigo() {
   let nombreAmigo = obtenerElementoHTMLPorId("amigo").value.trim();
-  console.log("Nombre de amigo ingresado: " + nombreAmigo);
   if (validarNombre(nombreAmigo)) {
-    console.log("El nombre de amigo ingresado es válido: " + nombreAmigo);
     nombreAmigo = capitalizarPrimeraLetra(nombreAmigo);
     agregarListaAmigos(nombreAmigo);
   }
@@ -60,7 +58,6 @@ function capitalizarPrimeraLetra(cadena) {
 function limpiarCampoInput() {
   obtenerElementoHTMLPorId("amigo").value = "";
   obtenerElementoHTMLPorId("amigo").focus();
-  console.log("Campo de nombre de amigo limpiado y enfocado en el input.");
 }
 
 // Función para agregar amigo a la lista
@@ -99,7 +96,6 @@ function actualizarListaAmigos() {
     const nuevoAmigo = document.createElement("li");
     nuevoAmigo.textContent = arrayAmigos[i];
     listaAmigos.appendChild(nuevoAmigo);
-    console.log("Amigo agregado a la lista: " + arrayAmigos[i]);
   }
 }
 
@@ -128,5 +124,4 @@ function reiniciarLista() {
   arrayAmigos = [];
   numeroAmigos = arrayAmigos.length;
   obtenerElementoHTMLPorId("listaAmigos").innerHTML = "";
-  console.log("Lista de amigos reiniciada.");
 }
