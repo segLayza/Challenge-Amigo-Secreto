@@ -99,6 +99,9 @@ Contiene toda la lógica del programa:
 2. Presionas **Sortear amigo** → se selecciona uno al azar.
 3. Se limpia la lista → listo para un nuevo juego.
 
+![logo](/assets/flujo1.png)
+![logo](/assets/flujo2.png)
+
 ## 📄 Licencia
 
 Este proyecto está bajo la licencia **MIT**. Puedes consultar más detalles en el archivo `LICENSE`.
